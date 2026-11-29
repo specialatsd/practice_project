@@ -1,6 +1,6 @@
 services:
   app:
-    build: ./app
+    image: specialdatse/fastapi-app:1.0
     container_name: test_fastapi
     ports:
       - "8000:8000"
@@ -27,7 +27,7 @@ services:
     restart: always
 
   proxy:
-    build: ./nginx
+    image: specialdatse/nginx-proxy:1.0
     container_name: test_nginx
     ports:
       - "80:80"
