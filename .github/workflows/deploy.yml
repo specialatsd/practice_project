@@ -37,6 +37,16 @@ jobs:
     needs: ci
     runs-on: ubuntu-latest
     steps:
+      - name: secrets 길이 확인
+        env:
+          H: ${{ secrets.HOST }}
+          U: ${{ secrets.USERNAME }}
+          K: ${{ secrets.EC2_KEY }}
+        run: |
+          echo "HOST 길이: ${#H}"
+          echo "USERNAME 길이: ${#U}"
+          echo "KEY 길이: ${#K}"
+
       - name: 코드 내려받기
         uses: actions/checkout@v4
 
@@ -59,6 +69,6 @@ jobs:
           port: 22
           script: |
             cd /home/ubuntu
-            docker-compose pull
-            docker-compose up -d
+            docker compose pull
+            docker compose up -d
             docker image prune -f 
