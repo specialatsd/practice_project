@@ -6,5 +6,6 @@ on:
 
 jobs:
   ci:
+    runs-on: ubuntu-latest
     steps:
       -  
